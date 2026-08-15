@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 500;
+        }
+        
+        .message {
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #28a745;
+            width: 500px;
+            height: 500px;
+        }
+        button{
+          width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+      alert('Welcome! Please provide useful information.');
+      document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById('feedback').addEventListener('submit', function(event) {
+          event.preventDefault();
+          const message = document.getElementById('message').value.trim();
+  
+          if (message === '') {
+              alert('Please enter a message before submitting.');
+              
+          }
+              else{
+                alert('thanks for your feedbACK.')
+              };
+          console.log('Feedback submitted:', {
+              message: message
+          });
+          alert('Your feedback has been submitted successfully!');
+          document.getElementById('feedback').reset();
+        });
+      });
+  </script>
+  
+</head>
+<body>
+    <form id="feedback">
+  <label for="feedback" >feedback</label><br>
+  <textarea id="message" rows="5" placeholder="enter your feedback" required></textarea>
+  <p>please don't include any sensitive information</p>
+  <button type="submit">submit</button>
+    </form>
+    
+</body>
+</html>

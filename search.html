@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .search-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .search-container input {
+            width: 60%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .search-container button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .search-container button:hover {
+            background-color: #0056b3;
+        }
+        .result-container {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <h1>Search for a Movie</h1>
+        <input type="text" id="movieName" placeholder="Enter movie name...">
+        <button onclick="searchMovie()">Search</button>
+    </div>
+    <div class="result-container" id="result"></div>
+
+    <script>
+        // List of movies available
+        const movies = {
+            "Inception": "https://www.imdb.com/title/tt1375666/",
+            "Avatar": "https://www.imdb.com/title/tt0499549/",
+            "Titanic": "https://www.imdb.com/title/tt0120338/",
+            "The Matrix": "https://www.imdb.com/title/tt0133093/",
+            "Interstellar": "https://www.imdb.com/title/tt0816692/"
+        };
+
+        // Function to search for a movie
+        function searchMovie() {
+            // Get user input
+            const movieName = document.getElementById("movieName").value.trim();
+            const resultContainer = document.getElementById("result");
+
+            // Check if the movie exists in the list
+            if (movies[movieName]) {
+                resultContainer.innerHTML = `
+                    <p>Movie Found: <strong>${movieName}</strong></p>
+                    <a href="${movies[movieName]}" target="_blank">Click here to watch or learn more!</a>
+                `;
+                resultContainer.style.color = "green";
+            } else {
+                resultContainer.innerHTML = `
+                    <p>Sorry, <strong>${movieName}</strong> is not available in our database.</p>
+                `;
+                resultContainer.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

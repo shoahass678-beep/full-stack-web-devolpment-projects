@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+      alert('plese enter a movie name besfore submitted')
+       document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("ask").addEventListener('submit',function(event){
+            event.preventDefault()
+            const movi = document.getElementById('movi').value.trim();
+
+        if (movi==='') {
+            alert('plese enter a movie name which you want')
+        }
+else{
+    alert('your name is submitted'+movi);
+}
+        });
+        });
+        
+    </script>
+</head>
+<body>
+   <form id="ask" >
+    <label for="ASK Movie">suggest movie name  </label><br>
+    <textarea id="movi" rows="5" placeholder="Write description of your desired movie "></textarea>
+    <p>
+        we will upload your desired movie within 24 hours do not lose your intrest
+    </p>
+    <button type="submit">submit</button>
+   </form>
+</body>
+</html>
